@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের ছোট পৃথিবী ❤️</title>
+    <style>
+        :root { --pink: #ff4d6d; --bg: #fff0f3; }
+        body { margin: 0; background: var(--bg); font-family: 'Arial', sans-serif; text-align: center; color: #333; overflow-x: hidden; transition: 0.5s; }
+
+        /* ১. স্টার্টিং সারপ্রাইজ স্ক্রিন */
+        #entrance {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--pink); color: white; display: flex;
+            flex-direction: column; justify-content: center; align-items: center;
+            z-index: 1000; transition: 1s ease-in-out;
+        }
+        #entrance h2 { font-size: 24px; margin-bottom: 20px; padding: 0 20px; }
+        #entrance button { 
+            padding: 15px 30px; font-size: 18px; border: none; border-radius: 50px; 
+            cursor: pointer; background: white; color: var(--pink); font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* ২. মুড সেকশন */
+        #mood-section { display: none; padding: 50px 20px; height: 100vh; flex-direction: column; justify-content: center; align-items: center; }
+        .mood-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+        .mood-btn { padding: 12px 25px; border: none; border-radius: 15px; cursor: pointer; color: white; font-weight: bold; transition: 0.3s; }
+
+        /* ৩. মেইন কন্টেন্ট (এক এক করে আসবে) */
+        #main-content { display: none; padding: 20px; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; margin-bottom: 30px; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .header h1 { color: var(--pink); font-size: 26px; }
+        .photo-frame { background: white; padding: 10px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 90%; max-width: 320px; margin: 0 auto; }
+        .photo-frame img { width: 100%; border-radius: 10px; }
+
+        #counter-box { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 8px 20px rgba(255, 77, 109, 0.15); margin: 20px auto; width: 90%; }
+        .timer { display: flex; justify-content: space-around; font-size: 20px; font-weight: bold; color: var(--pink); }
+
+        .card { background: white; padding: 20px; border-radius: 20px; text-align: left; border-left: 5px solid var(--pink); margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .song-link { display: block; text-decoration: none; color: #333; background: white; margin: 10px 0; padding: 12px; border-radius: 12px; font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+        .heart { position: fixed; color: var(--pink); z-index: -1; animation: float 4s linear infinite; bottom: -20px; }
+        @keyframes float { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="entrance">
+        <h2>এটি শুধুমাত্র আমার পাখির জন্য... 🐣</h2>
+        <button onclick="showMoods()">এখানে টাচ করো ❤️</button>
+    </div>
+
+    <div id="mood-section">
+        <h2 style="color: var(--pink);">পাখি, এখন তোমার মুড কেমন?</h2>
+        <div class="mood-btns">
+            <button class="mood-btn" style="background: #ff85a1;" onclick="startJourney('Happy 😊')">Happy 😊</button>
+            <button class="mood-btn" style="background: #a2d2ff;" onclick="startJourney('Sad 🥺')">Sad 🥺</button>
+            <button class="mood-btn" style="background: #ffafcc;" onclick="startJourney('Romantic 🥰')">Romantic 🥰</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="reveal header">
+            <h1 id="dynamic-title">আমাদের ছোট পৃথিবী ❤️</h1>
+            <p id="mood-text" style="font-style: italic; color: var(--pink);"></p>
+        </div>
+
+        <div class="reveal photo-frame">
+            <img src="IMG_20260116_020110.jpg" alt="আমাদের সেলফি">
+            <p style="margin-top: 10px; font-size: 14px; color: #ff4d6d;">"আমাদের সেই সুন্দর মুহূর্ত 😊"</p>
+        </div>
+
+        <div class="reveal" id="counter-box">
+            <p style="font-weight: bold; margin-bottom: 10px;">আমরা একসাথে আছি...</p>
+            <div class="timer">
+                <div><span id="days">0</span><br><small>দিন</small></div>
+                <div><span id="hours">0</span><br><small>ঘণ্টা</small></div>
+                <div><span id="mins">0</span><br><small>মিনিট</small></div>
+            </div>
+        </div>
+
+        <div class="reveal card">
+            <h3>প্রথম দেখা 🎓</h3>
+            <p>৮ই অক্টোবর, ২০২৩। কলেজের ক্লাশ শেষে  প্রথম দেখা। সেই থেকে আমাদের দুষ্টু মিষ্টি বন্ধুত্ব শুরু...</p>
+        </div>
+
+        <div class="reveal card">
+            <h3>হেঁটে চলা স্মৃতি 👣</h3>
+            <p>কলেজ শেষে দুজনে মিলে সেই হাঁটাহাঁটি আর দাঁড়িয়ে কতশত কথা বলা—সব আজও মনে পড়ে।</p>
+        </div>
+
+        <div class="reveal playlist" style="padding-bottom: 50px;">
+            <h3 style="color: var(--pink);">A Special Song ❤️🎶</h3>
+            <a href="https://www.youtube.com/results?search_query=tanveer+evan+obhiman" target="_blank" class="song-link">🎵 তানভীর ইভান - ছেড়ে যেও না 🤭</a>
+    </div>
+
+    <script>
+        // ১. এন্ট্রান্স থেকে মুড সেকশনে যাওয়া
+        function showMoods() {
+            document.getElementById('entrance').style.transform = 'translateY(-100%)';
+            setTimeout(() => {
+                document.getElementById('mood-section').style.display = 'flex';
+            }, 600);
+        }
+
+        // ২. মুড অনুযায়ী যাত্রা শুরু
+        function startJourney(moodName) {
+            document.getElementById('mood-section').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('mood-section').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                document.getElementById('mood-text').innerText = "পাখি এখন " + moodName + " মুডে আছে! ✨";
+                revealElements();
+            }, 600);
+        }
+
+        // ৩. এক এক করে লেখা আসা (অ্যানিমেশন)
+        function revealElements() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('active');
+                }, index * 800); // প্রতি ৮০০ মিলি-সেকেন্ড পরপর এক একটি অংশ আসবে
+            });
+        }
+
+        // কাউন্টার লজিক
+        const startDate = new Date(2023, 0, 8);
+        function updateTimer() {
+            const diff = new Date() - startDate;
+            document.getElementById('days').innerText = Math.floor(diff / (1000*60*60*24));
+            document.getElementById('hours').innerText = Math.floor((diff / (1000*60*60)) % 24);
+            document.getElementById('mins').innerText = Math.floor((diff / (1000*60)) % 60);
+        }
+        setInterval(updateTimer, 1000);
+
+        // হার্ট অ্যানিমেশন
+        function createHeart() {
+            const h = document.createElement('div');
+            h.classList.add('heart');
+            h.innerHTML = '❤️';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
